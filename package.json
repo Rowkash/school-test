@@ -1,0 +1,38 @@
+{
+	"name": "school-test",
+	"version": "1.0.0",
+	"main": "index.js",
+	"scripts": {
+		"dev": "nodemon",
+		"test": "echo \"Error: no test specified\" && exit 1",
+		"lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
+		"format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
+		"migration:create": "knex migrate:make --knexfile knexfile.ts -x ts",
+		"migration:migrate": "knex migrate:latest --knexfile knexfile.ts",
+		"migration:revert": "knex migrate:rollback --knexfile knexfile.ts",
+		"seed:create": "knex seed:make --knexfile knexfile.ts",
+		"seed:run": "knex seed:run --knexfile knexfile.ts"
+	},
+	"dependencies": {
+		"@fastify/swagger": "^9.6.1",
+		"@fastify/swagger-ui": "^5.2.3",
+		"dotenv": "^17.2.3",
+		"fastify": "^5.6.2",
+		"knex": "^3.1.0",
+		"pg": "^8.16.3",
+		"zod": "^4.1.13"
+	},
+	"devDependencies": {
+		"@types/node": "^24.10.1",
+		"@typescript-eslint/eslint-plugin": "^8.47.0",
+		"@typescript-eslint/parser": "^8.47.0",
+		"eslint": "^8.42.0",
+		"nodemon": "^3.1.11",
+		"prettier": "3.6.2",
+		"ts-node": "^10.9.2",
+		"typescript": "^5.9.3"
+	},
+	"author": "Ruslan Hamzin",
+	"license": "ISC",
+	"description": ""
+}
